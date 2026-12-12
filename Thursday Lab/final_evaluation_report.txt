@@ -1,0 +1,16 @@
+Final Evaluation Report — Nazifa Rahman
+
+I evaluated three song recommendation methods using mean precision@3, counting a hit when a recommendation matched the query song’s genre. 
+For every Top 40 query, I excluded the song itself and all songs by the same artist.
+
+The raw inner product scored 9.29%, cosine similarity 19.11%, and TF-IDF cosine similarity 21.01%. 
+The raw inner product performed worst, likely because high word counts can dominate its scores. 
+TF-IDF cosine performed best among the lyric-only methods by reducing the influence of common words and normalizing vector length.
+
+To improve recommendations, I combined TF-IDF cosine similarity (80%) with song-tag similarity (20%). 
+This hybrid achieved 44.23% precision@3, an improvement of 23.21 percentage points over the best baseline. 
+I then removed tags that exactly matched dataset genre labels to test whether genre information was influencing performance. 
+The filtered hybrid scored 34.05%, still 13.04 percentage points above the best baseline.
+
+Overall, adding song tags improved same-genre retrieval, even after removing exact genre labels. 
+However, related tags may still reveal genre, and genre matches do not necessarily mean listeners would enjoy the recommendations.
